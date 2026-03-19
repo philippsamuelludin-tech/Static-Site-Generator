@@ -2,21 +2,26 @@ import os
 import shutil
 from generate_pages_recusive import generate_pages_recursively
 from pathlib import Path
+import sys
 
 def main():
-    copy_static_to_public(os.getcwd())
-    generate_pages_recursively("./content", "template.html", "./public")
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    else:
+        basepath = "/"
+    copy_static_to_docs(os.getcwd())
+    generate_pages_recursively("./content", "template.html", "./docs", basepath)
     
 
 
-def copy_static_to_public(current_dir: str, src_folder: str = "static", dst_folder: str = "public") -> list[str]:
+def copy_static_to_docs(current_dir: str, src_folder: str = "static", dst_folder: str = "docs") -> list[str]:
     """
     Recursively copies all files from `src_folder` into `dst_folder`.
 
     Args:
         current_dir: Base directory containing both folders.
         src_folder:  Source folder name (default: 'static').
-        dst_folder:  Destination folder name (default: 'public').
+        dst_folder:  Destination folder name (default: 'docs').
 
     Returns:
         A list of destination paths for all copied files.
